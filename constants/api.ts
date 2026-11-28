@@ -77,6 +77,8 @@ export const API = {
   interviews: {
     applications: "/interviews/applications",
     results: "/interviews/results",
+    applicationReport: (applicationId: string) =>
+      `/interviews/applications/${applicationId}/report`,
     sendInvitation: (interviewId: string) =>
       `/interviews/${interviewId}/invitations/send`,
     listExtensionRequests: "/interviews/invitation-extension-requests",

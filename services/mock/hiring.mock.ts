@@ -1,4 +1,7 @@
-import type { InterviewResult } from "@/types/interview.types";
+import type {
+  InterviewReport,
+  InterviewResult,
+} from "@/types/interview.types";
 import type {
   HireCandidateResponse,
   HiredCandidate,
@@ -315,5 +318,166 @@ export async function mockGetHiredCandidates(
       total: all.length,
       totalPages: Math.max(1, Math.ceil(all.length / limit)),
     },
+  };
+}
+
+/* ─────────────── Interview report (GET /interviews/applications/:applicationId/report) ─────────────── */
+
+const REPORT_QUESTIONS: {
+  category: string;
+  question: string;
+  answer: string;
+  feedback: string;
+  strengths: string[];
+  improvements: string[];
+}[] = [
+  {
+    category: "BEHAVIORAL",
+    question: "Tell us about yourself and what drew you to this role.",
+    answer:
+      "I have four years of experience building web products, mostly in React and TypeScript. I was drawn to this role because the team ships user-facing features quickly and cares about quality, which is the environment where I do my best work.",
+    feedback:
+      "Clear, well-structured introduction with relevant experience.",
+    strengths: ["Relevant experience stated clearly", "Good motivation for the role"],
+    improvements: ["Add a measurable achievement"],
+  },
+  {
+    category: "CONCEPTUAL",
+    question: "How would you design a scalable notification system?",
+    answer:
+      "I would separate event ingestion from delivery using a queue, so spikes don't block the API. Workers would pick up jobs per channel such as email, push and in-app, with retries and a dead-letter queue. User preferences would be cached and checked before sending.",
+    feedback:
+      "Strong architecture thinking: queues, retries and preferences were all covered.",
+    strengths: ["Decoupled ingestion from delivery", "Considered retries and failure handling"],
+    improvements: ["Discuss rate limiting and idempotency"],
+  },
+  {
+    category: "PRACTICAL",
+    question: "Describe a difficult bug you solved and how you found the cause.",
+    answer:
+      "We had intermittent checkout failures that only appeared in production. I added structured logging around the payment call, correlated failures with a specific retry path, and found a race condition on a shared token refresh. I fixed it with a lock and added a regression test.",
+    feedback: "Good methodical debugging process with a concrete outcome.",
+    strengths: ["Methodical debugging", "Added a regression test"],
+    improvements: ["Mention the business impact"],
+  },
+  {
+    category: "BEHAVIORAL",
+    question: "Tell us about a time you disagreed with a teammate. What happened?",
+    answer:
+      "We disagreed on whether to rewrite a module. I proposed measuring the actual pain first, we gathered data for a week, and agreed on a smaller refactor instead of a full rewrite.",
+    feedback: "Shows collaboration and data-driven decision making, but was brief.",
+    strengths: ["Used data to resolve the disagreement"],
+    improvements: ["Give more detail on how the teammate reacted"],
+  },
+  {
+    category: "BEHAVIORAL",
+    question: "Where do you see yourself in two years?",
+    answer:
+      "I want to grow into a senior role where I mentor others and own larger parts of the product, while continuing to write code.",
+    feedback: "Reasonable and aligned with the role, though fairly general.",
+    strengths: ["Aligned with the role"],
+    improvements: ["Be more specific about goals"],
+  },
+];
+
+const CRITERIA = [
+  { criterion: "Technical accuracy", description: "Explains a technically sound approach." },
+  { criterion: "Communication", description: "Answer is clear and well structured." },
+];
+
+/** Mock for GET /interviews/applications/:applicationId/report */
+export async function mockGetInterviewReport(
+  applicationId: string,
+): Promise<InterviewReport> {
+  await wait();
+
+  const row = MOCK_RESULTS.find((item) => item.applicationId === applicationId);
+  // Same as the backend: 404 when there is no completed interview.
+  if (!row || row.status !== "COMPLETED") {
+    throw new Error("No completed interview report was found for this application.");
+  }
+
+  const stage = row.processingStatus;
+  const evaluated = stage === "ready" || stage === "partial";
+  const percentage = row.scores?.overallPercentage ?? 0;
+  const perQuestionMax = 10;
+  const evaluationStatus =
+    stage === "ready"
+      ? "COMPLETED"
+      : stage === "partial"
+        ? "PARTIAL"
+        : stage === "failed"
+          ? "FAILED"
+          : "PENDING";
+
+  const questions = REPORT_QUESTIONS.map((item, index) => {
+    const skipped = stage === "partial" && index === 4;
+    const transcribed = stage !== "transcribing" && !skipped;
+    const wobble = [1, 0, 1, -1, -1][index] ?? 0;
+    const score = Math.max(
+      0,
+      Math.min(perQuestionMax, Math.round(percentage / 10) + wobble),
+    );
+    const scored = evaluated && !skipped;
+
+    return {
+      questionId: `${row.interviewId}-q${index + 1}`,
+      order: index + 1,
+      category: item.category,
+      question: item.question,
+      answer: transcribed ? item.answer : null,
+      answerStatus: skipped ? "SKIPPED" : transcribed ? "COMPLETED" : "PENDING",
+      answeredAt: row.submittedAt,
+      durationSeconds: skipped ? null : 70 + index * 18,
+      score: {
+        score: scored ? score : null,
+        maxScore: perQuestionMax,
+        percentage: scored ? score * 10 : null,
+      },
+      evaluationStatus: scored ? "COMPLETED" : skipped ? null : "PENDING",
+      feedback: scored ? item.feedback : null,
+      strengths: scored ? item.strengths : [],
+      improvements: scored ? item.improvements : [],
+      evaluatedAt: scored ? row.completedAt : null,
+      criteria: scored
+        ? CRITERIA.map((c, ci) => ({
+            ...c,
+            score: Math.max(0, Math.round(score / 2) - ci),
+            maxScore: 5,
+            reason: ci === 0 ? "The approach is correct." : "The answer was easy to follow.",
+          }))
+        : [],
+    };
+  });
+
+  return {
+    interviewId: row.interviewId,
+    applicationId: row.applicationId,
+    job: { id: row.jobId, title: row.jobTitle },
+    candidate: {
+      id: `mock-candidate-${row.applicationId}`,
+      fullName: row.candidateName,
+      email: row.candidateEmail,
+      phone: "+92 300 0000000",
+      location: "Lahore, Pakistan",
+      linkedinUrl: "https://linkedin.com/in/example",
+      portfolioUrl: "https://example.dev",
+    },
+    appliedAt: row.startedAt,
+    status: "COMPLETED",
+    startedAt: row.startedAt,
+    submittedAt: row.submittedAt,
+    completedAt: row.completedAt,
+    evaluationStatus,
+    scores: {
+      overallScore: row.scores?.overallScore ?? null,
+      overallMaxScore: row.scores?.overallMaxScore ?? null,
+      overallPercentage: row.scores?.overallPercentage ?? null,
+    },
+    recommendation:
+      (row.recommendation as InterviewReport["recommendation"]) ?? null,
+    feedback: null,
+    evaluatedAt: evaluated ? row.completedAt : null,
+    questions,
   };
 }

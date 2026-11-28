@@ -10,12 +10,17 @@ import type {
   ExtensionRequest,
   ExtensionRequestStatus,
   InterviewApplication,
+  InterviewReport,
   InterviewResult,
   InviteStatus,
   Pagination,
   SendInvitationResult,
 } from "@/types/interview.types";
-import { mockListInterviewResults } from "@/services/mock/hiring.mock";
+import {
+  mockGetInterviewReport,
+  mockListInterviewResults,
+} from "@/services/mock/hiring.mock";
+import { normalizeInterviewReport } from "@/lib/interview/normalizeReport";
 
 const useMock = shouldUseMockInterviews();
 
@@ -172,6 +177,23 @@ export async function listInterviewResults(): Promise<InterviewResult[]> {
   >(API.interviews.results, { method: "GET" });
 
   return readDataList(payload).items;
+}
+
+/**
+ * GET /interviews/applications/:applicationId/report
+ * Report of the latest COMPLETED interview of an application (questions,
+ * answers, scores, recommendation). 404 = no completed interview yet.
+ */
+export async function getInterviewReport(
+  applicationId: string,
+): Promise<InterviewReport> {
+  if (useMock) return mockGetInterviewReport(applicationId);
+
+  const payload = await interviewRequest<unknown>(
+    API.interviews.applicationReport(applicationId),
+    { method: "GET", timeout: 20_000 },
+  );
+  return normalizeInterviewReport(unwrapPayload(payload));
 }
 
 export type InterviewService = typeof interviewService;

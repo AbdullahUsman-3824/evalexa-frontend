@@ -312,3 +312,76 @@ export type InterviewResult = {
   recommendation: string | null;
   evaluatedAt: string | null;
 };
+
+/* ───────────── Recruiter: interview report (GET /interviews/applications/:applicationId/report) ───────────── */
+
+export type InterviewRecommendation =
+  | "STRONGLY_RECOMMENDED"
+  | "RECOMMENDED"
+  | "NEUTRAL"
+  | "NOT_RECOMMENDED"
+  | "STRONGLY_NOT_RECOMMENDED";
+
+export type InterviewReportCriterion = {
+  criterion: string;
+  description: string | null;
+  score: number | null;
+  maxScore: number | null;
+  reason: string | null;
+};
+
+export type InterviewReportQuestion = {
+  questionId: string;
+  order: number;
+  category: string | null;
+  question: string;
+  /** null when the candidate gave no answer (or it is not transcribed yet) */
+  answer: string | null;
+  answerStatus: string | null;
+  answeredAt: string | null;
+  durationSeconds: number | null;
+  /** score / percentage are null until the answer is evaluated */
+  score: {
+    score: number | null;
+    maxScore: number | null;
+    percentage: number | null;
+  };
+  evaluationStatus: string | null;
+  feedback: string | null;
+  strengths: string[];
+  improvements: string[];
+  evaluatedAt: string | null;
+  criteria: InterviewReportCriterion[];
+};
+
+export type InterviewReport = {
+  interviewId: string;
+  applicationId: string;
+  job: { id: string; title: string };
+  candidate: {
+    id: string;
+    fullName: string;
+    email: string;
+    phone: string | null;
+    location: string | null;
+    linkedinUrl: string | null;
+    portfolioUrl: string | null;
+  };
+  appliedAt: string | null;
+  status: string;
+  startedAt: string | null;
+  submittedAt: string | null;
+  completedAt: string | null;
+  /** COMPLETED once evaluation finished; anything else = still processing / partial / failed */
+  evaluationStatus: string | null;
+  /** all values are null until evaluation is available */
+  scores: {
+    overallScore: number | null;
+    overallMaxScore: number | null;
+    overallPercentage: number | null;
+  };
+  recommendation: InterviewRecommendation | null;
+  feedback: string | null;
+  evaluatedAt: string | null;
+  questions: InterviewReportQuestion[];
+};

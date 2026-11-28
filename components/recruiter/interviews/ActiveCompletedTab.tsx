@@ -1,20 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import {
-  AlertTriangle,
-  CheckCircle2,
-  Loader2,
-  RefreshCw,
-  Star,
-} from "lucide-react";
+import Link from "next/link";
+import { AlertTriangle, ArrowRight, Loader2, RefreshCw } from "lucide-react";
 import { listInterviewResults } from "@/services/interview.service";
-import {
-  getAllHiredApplicationIds,
-  hireCandidate,
-} from "@/services/application.service";
 import type { InterviewResult } from "@/types/interview.types";
-import HireConfirmModal from "./HireConfirmModal";
+import { getAllHiredApplicationIds } from "@/services/application.service";
 import {
   CandidateCell,
   JobCell,
@@ -88,14 +79,6 @@ function formatDate(value: string | null): string {
   });
 }
 
-function humanize(value: string): string {
-  return value
-    .toLowerCase()
-    .split(/[_\s]+/)
-    .filter(Boolean)
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join(" ");
-}
 
 /** The most relevant timestamp for the row, with a label. */
 function getDateInfo(row: InterviewResult): { label: string; value: string | null } {
@@ -176,36 +159,36 @@ function ResultCell({ row }: { row: InterviewResult }) {
   );
 }
 
-function RecommendationBadge({ value }: { value: string | null }) {
-  if (!value) return <span className="text-slate-400">—</span>;
+// function RecommendationBadge({ value }: { value: string | null }) {
+//   if (!value) return <span className="text-slate-400">—</span>;
 
-  const upper = value.toUpperCase();
-  let tone = "bg-slate-100 text-slate-600";
-  let icon: React.ReactNode = null;
+//   const upper = value.toUpperCase();
+//   let tone = "bg-slate-100 text-slate-600";
+//   let icon: React.ReactNode = null;
 
-  if (upper.includes("NOT")) {
-    tone = "bg-[#FDECEE] text-[#B42332]";
-    icon = <span className="h-2 w-2 rounded-full bg-[#E63946]" />;
-  } else if (upper.includes("STRONG")) {
-    tone = "bg-[#E1F5EE] text-[#0F6E56]";
-    icon = <Star className="h-3 w-3 fill-current" />;
-  } else if (upper.includes("RECOMMEND")) {
-    tone = "bg-[#E1F5EE] text-[#0F6E56]";
-    icon = <CheckCircle2 className="h-3.5 w-3.5" />;
-  } else if (upper.includes("NEUTRAL")) {
-    tone = "bg-[#FFF3E0] text-[#854F0B]";
-    icon = <span className="h-2 w-2 rounded-full bg-[#FF9500]" />;
-  }
+//   if (upper.includes("NOT")) {
+//     tone = "bg-[#FDECEE] text-[#B42332]";
+//     icon = <span className="h-2 w-2 rounded-full bg-[#E63946]" />;
+//   } else if (upper.includes("STRONG")) {
+//     tone = "bg-[#E1F5EE] text-[#0F6E56]";
+//     icon = <Star className="h-3 w-3 fill-current" />;
+//   } else if (upper.includes("RECOMMEND")) {
+//     tone = "bg-[#E1F5EE] text-[#0F6E56]";
+//     icon = <CheckCircle2 className="h-3.5 w-3.5" />;
+//   } else if (upper.includes("NEUTRAL")) {
+//     tone = "bg-[#FFF3E0] text-[#854F0B]";
+//     icon = <span className="h-2 w-2 rounded-full bg-[#FF9500]" />;
+//   }
 
-  return (
-    <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${tone}`}
-    >
-      {icon}
-      {humanize(value)}
-    </span>
-  );
-}
+//   return (
+//     <span
+//       className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${tone}`}
+//     >
+//       {icon}
+//       {humanize(value)}
+//     </span>
+//   );
+// }
 
 interface ActiveCompletedTabProps {
   onToast: (message: string, type: "success" | "error" | "info") => void;
@@ -217,8 +200,6 @@ export default function ActiveCompletedTab({ onToast }: ActiveCompletedTabProps)
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [filter, setFilter] = useState<StageFilter>("ALL");
   const [hiredIds, setHiredIds] = useState<Set<string>>(() => new Set());
-  const [hireTarget, setHireTarget] = useState<InterviewResult | null>(null);
-  const [isHiring, setIsHiring] = useState(false);
 
   const load = useCallback(
     async (mode: "initial" | "manual" | "poll") => {
@@ -287,39 +268,6 @@ export default function ActiveCompletedTab({ onToast }: ActiveCompletedTabProps)
       : notHired.filter((row) => getStage(row) === filter);
   }, [rows, hiredIds, filter]);
 
-  const handleCancelHire = useCallback(() => {
-    setHireTarget(null);
-  }, []);
-
-  const handleConfirmHire = useCallback(
-    async (sendEmail: boolean) => {
-      if (!hireTarget || isHiring) return;
-
-      setIsHiring(true);
-      try {
-        await hireCandidate(hireTarget.applicationId, sendEmail);
-
-        const hiredApplicationId = hireTarget.applicationId;
-        setHiredIds((prev) => {
-          const next = new Set(prev);
-          next.add(hiredApplicationId);
-          return next;
-        });
-        onToast(`${hireTarget.candidateName} has been marked as hired.`, "success");
-        setHireTarget(null);
-      } catch (error) {
-        onToast(
-          error instanceof Error
-            ? error.message
-            : "Unable to hire this candidate.",
-          "error",
-        );
-      } finally {
-        setIsHiring(false);
-      }
-    },
-    [hireTarget, isHiring, onToast],
-  );
 
   return (
     <div className="space-y-3">
@@ -400,16 +348,13 @@ export default function ActiveCompletedTab({ onToast }: ActiveCompletedTabProps)
                     </td>
                     <td className={tdClass}>
                       {getStage(row) === "completed" ? (
-                        <div className="flex w-40 flex-col items-start gap-2">
-                          <RecommendationBadge value={row.recommendation} />
-                          <button
-                            type="button"
-                            onClick={() => setHireTarget(row)}
-                            className="w-full rounded-lg bg-[#0F8F5F] px-3 py-1.5 text-sm font-semibold text-white hover:bg-[#0B7A50]"
-                          >
-                            Hire
-                          </button>
-                        </div>
+                        <Link
+                          href={`/recruiter/interviews/${row.applicationId}/report`}
+                          className="group inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-[#1E6FFF]/25 bg-[#EEF4FF] px-2.5 py-1 text-[13px] font-medium text-[#1E6FFF] transition-colors hover:border-[#1E6FFF] hover:bg-[#1E6FFF] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E6FFF]/40"
+                        >
+                          View report
+                          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                        </Link>
                       ) : (
                         <span className="text-slate-400">—</span>
                       )}
@@ -422,16 +367,6 @@ export default function ActiveCompletedTab({ onToast }: ActiveCompletedTabProps)
         </div>
       )}
 
-      {hireTarget && (
-        <HireConfirmModal
-          key={hireTarget.applicationId}
-          candidateName={hireTarget.candidateName}
-          jobTitle={hireTarget.jobTitle}
-          isSubmitting={isHiring}
-          onCancel={handleCancelHire}
-          onConfirm={(sendEmail) => void handleConfirmHire(sendEmail)}
-        />
-      )}
     </div>
   );
 }
