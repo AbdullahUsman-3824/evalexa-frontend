@@ -65,22 +65,22 @@ The frontend is a polished Next.js application that delivers three distinct expe
  (Prisma)     Storage     (Scheduling)     AI Service
                                                │
                                                ▼
-                                            Grok (xAI)
+                                            Groq (openai/gpt-oss-120b)
 ```
 
 ---
 
 ### External Services
 
-| Service                 | Role                                                                                            |
-| ----------------------- | ----------------------------------------------------------------------------------------------- |
-| **Supabase**            | Secure storage for resumes, logos, and interview media                                          |
-| **Upstash QStash**      | Serverless scheduling (job deadline auto-close and delayed tasks)                               |
-| **FastAPI AI Service**  | Dedicated AI microservice for parsing, ranking, question generation, transcription & evaluation |
-| **Grok (xAI)**          | LLM powering intelligent ranking explanations, interview questions, and evaluation insights     |
-| **PostgreSQL + Prisma** | Primary relational database                                                                     |
-| **Redis + BullMQ**      | Background processing queues for the AI pipeline                                                |
-| **Nodemailer**          | Transactional emails (invites, verification, notifications)                                     |
+| Service                        | Role                                                                                            |
+| ------------------------------ | ----------------------------------------------------------------------------------------------- |
+| **Supabase**                   | Secure storage for resumes, logos, and interview media                                          |
+| **Upstash QStash**             | Serverless scheduling (job deadline auto-close and delayed tasks)                               |
+| **FastAPI AI Service**         | Dedicated AI microservice for parsing, ranking, question generation, transcription & evaluation |
+| **Groq (openai/gpt-oss-120b)** | LLM powering intelligent ranking explanations, interview questions, and evaluation insights     |
+| **PostgreSQL + Prisma**        | Primary relational database                                                                     |
+| **Redis + BullMQ**             | Background processing queues for the AI pipeline                                                |
+| **Nodemailer**                 | Transactional emails (invites, verification, notifications)                                     |
 
 ---
 
