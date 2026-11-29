@@ -1,36 +1,139 @@
-# Evalexa Frontend
+**Evalexa Frontend**
 
-## Getting Started
+### AI-Powered Recruitment Platform
 
-First, run the development server:
+> Hire smarter. Hire faster.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+**Live Application** → [evalexa.vercel.app](https://evalexa.vercel.app)  
+**Backend API** → [evalexa-backend.vercel.app](https://evalexa-backend.vercel.app)
+
+---
+
+### What is Evalexa?
+
+Evalexa is a modern, AI-driven recruitment platform designed to remove the friction from hiring.  
+It automates resume screening, intelligently ranks candidates, and runs structured AI interviews — so recruiters can focus on people instead of paperwork.
+
+The frontend is a polished Next.js application that delivers three distinct experiences:
+
+- **Recruiters** — Powerful dashboard to post jobs, manage pipelines, and review AI-ranked candidates
+- **Candidates** — Clean job discovery, easy applications, and seamless AI interview experience
+- **Public visitors** — Browse open roles and companies without creating an account
+
+---
+
+### Core Capabilities
+
+| Feature                    | Description                                                                         |
+| -------------------------- | ----------------------------------------------------------------------------------- |
+| **AI Resume Screening**    | Automatically parse and analyze thousands of resumes in seconds                     |
+| **Smart Ranking**          | Match-score based ranking using skills, experience, and job fit                     |
+| **AI Interviews**          | Secure video/text interviews with intelligent questions, transcription & evaluation |
+| **Public Job Marketplace** | Discover companies and open roles without signing in                                |
+| **Recruiter Dashboard**    | Full pipeline visibility, shortlisting, and interview management                    |
+| **Candidate Portal**       | Track applications, manage interview invites, and view status                       |
+
+---
+
+### Technology Stack
+
+**Frontend**
+
+- Next.js 16 (App Router) + TypeScript
+- React 19
+- Tailwind CSS 4 + shadcn/ui + Radix UI
+- Redux Toolkit
+- Framer Motion
+- Recharts
+- Axios
+- Deployed on Vercel
+
+**Architecture Overview**
+
+```
+┌─────────────────────┐
+│   Next.js Frontend  │
+└──────────┬──────────┘
+           │
+┌──────────▼──────────┐
+│   NestJS Backend    │
+└──────────┬──────────┘
+           │
+     ┌─────┴─────┬────────────┬──────────────┐
+     ▼           ▼            ▼              ▼
+ PostgreSQL   Supabase    Upstash QStash   FastAPI
+ (Prisma)     Storage     (Scheduling)     AI Service
+                                               │
+                                               ▼
+                                            Grok (xAI)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### External Services
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Service                 | Role                                                                                            |
+| ----------------------- | ----------------------------------------------------------------------------------------------- |
+| **Supabase**            | Secure storage for resumes, logos, and interview media                                          |
+| **Upstash QStash**      | Serverless scheduling (job deadline auto-close and delayed tasks)                               |
+| **FastAPI AI Service**  | Dedicated AI microservice for parsing, ranking, question generation, transcription & evaluation |
+| **Grok (xAI)**          | LLM powering intelligent ranking explanations, interview questions, and evaluation insights     |
+| **PostgreSQL + Prisma** | Primary relational database                                                                     |
+| **Redis + BullMQ**      | Background processing queues for the AI pipeline                                                |
+| **Nodemailer**          | Transactional emails (invites, verification, notifications)                                     |
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+### User Journeys
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**For Recruiters**
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Create account → Set up company
+2. Post a job with required skills and AI configuration
+3. Receive applications → AI automatically screens & ranks
+4. Review top matches → Send AI interview invites
+5. Get structured evaluation reports
 
-## Deploy on Vercel
+**For Candidates**
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Browse public jobs or receive an invite
+2. Apply with resume
+3. Complete secure AI interview (camera + mic, anti-cheat monitoring)
+4. Track application status in real time
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+### Project Structure
+
+```
+app/
+├── (auth)/           → Login, Signup, Email verification
+├── (public)/         → Public job & company discovery
+├── candidate/        → Candidate dashboard & interviews
+├── recruiter/        → Recruiter dashboard & management
+├── company-setup/    → Onboarding for new companies
+└── interview/        → Secure AI interview rooms
+
+components/           → UI + feature components
+services/             → API service layer
+lib/                  → API client, helpers, interview utilities
+store/                → Redux store
+```
+
+---
+
+### Local Development
+
+```bash
+npm install
+npm run dev
+```
+
+Open → [http://localhost:3000](http://localhost:3000)
+
+> Requires the backend and (optionally) the FastAPI AI service to be running for full functionality. Mock interview modes are available for frontend testing.
+
+---
+
+**Evalexa**  
+Built to make hiring faster, fairer, and smarter.
