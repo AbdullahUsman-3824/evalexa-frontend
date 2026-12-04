@@ -33,7 +33,7 @@ type SignupErrors = {
 };
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE_REGEX = /^\+?\d{10,15}$/;
+const PHONE_REGEX = /^\+?\d{7,15}$/;
 const PENDING_SIGNUP_KEY = "pending_signup";
 
 function getInitialErrors(): SignupErrors {
@@ -92,10 +92,10 @@ export default function SignupForm() {
     new Promise((resolve) => setTimeout(resolve, duration));
 
   const normalizePhone = (value: string) =>
-    value.replace(/\s|-/g, "").replace(/(?!^)\+/g, "");
+    value.replace(/[\s().-]/g, "");
 
   const handlePhoneChange = (value: string) => {
-    const sanitizedPhone = value.replace(/[^\d+\s-]/g, "");
+    const sanitizedPhone = value.replace(/[^\d+().\s-]/g, "");
     setFormData({ ...formData, phone: sanitizedPhone });
   };
 
@@ -125,7 +125,7 @@ export default function SignupForm() {
     if (!normalizedPhone) {
       nextErrors.phone = "Phone number is required.";
     } else if (!PHONE_REGEX.test(normalizedPhone)) {
-      nextErrors.phone = "Enter a valid phone number (10-15 digits).";
+      nextErrors.phone = "Enter a valid phone number (7-15 digits).";
     }
 
     if (!formData.password) {
@@ -270,7 +270,7 @@ export default function SignupForm() {
             label="Phone Number"
             type="tel"
             name="phone"
-            placeholder="+923001234567"
+            placeholder="+12025550147"
             icon={Phone}
             value={formData.phone}
             onChange={handlePhoneChange}
