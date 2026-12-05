@@ -1,14 +1,7 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
+import ScrollReveal from "./animations/ScrollReveal";
 import { Quote } from "lucide-react";
 
 export default function Testimonials() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
   const testimonials = [
     {
       quote:
@@ -40,15 +33,10 @@ export default function Testimonials() {
   ];
 
   return (
-    <section ref={ref} className="bg-white py-20 md:py-32">
+    <section className="bg-white py-20 md:py-32">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
+        <ScrollReveal className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-midnight mb-4">
             Loved by Recruiters & Candidates
           </h2>
@@ -56,16 +44,16 @@ export default function Testimonials() {
             See what our users have to say about transforming their hiring
             experience.
           </p>
-        </motion.div>
+        </ScrollReveal>
 
         {/* Testimonials Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {testimonials.map((testimonial, index) => (
-            <motion.div
+            <ScrollReveal
               key={index}
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: index * 0.15 }}
+              distance={30}
+              delay={index * 0.15}
+              duration={0.6}
               className="bg-surface border border-slate/20 rounded-2xl p-8 hover:shadow-xl hover:border-primary/30 transition-all duration-300"
             >
               {/* Quote Icon */}
@@ -98,22 +86,17 @@ export default function Testimonials() {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </ScrollReveal>
           ))}
         </div>
 
         {/* Trust Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className="mt-16 text-center"
-        >
+        <ScrollReveal delay={0.5} className="mt-16 text-center">
           <div className="inline-flex items-center space-x-2 px-6 py-3 bg-success/10 text-success rounded-full font-semibold">
             <span>⭐</span>
             <span>4.9/5 average rating from 500+ companies</span>
           </div>
-        </motion.div>
+        </ScrollReveal>
       </div>
     </section>
   );

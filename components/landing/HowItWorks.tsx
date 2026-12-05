@@ -1,14 +1,7 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
+import ScrollReveal from "./animations/ScrollReveal";
 import { ChevronRight } from "lucide-react";
 
 export default function HowItWorks() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
   const steps = [
     {
       number: "01",
@@ -39,17 +32,11 @@ export default function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      ref={ref}
       className="bg-midnight text-white py-20 md:py-32"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
+        <ScrollReveal className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-4">
             How Evalexa Works
           </h2>
@@ -57,7 +44,7 @@ export default function HowItWorks() {
             Four simple steps to transform your hiring process and find the best
             talent faster.
           </p>
-        </motion.div>
+        </ScrollReveal>
 
         {/* Desktop: Horizontal Flow */}
         <div className="hidden lg:block">
@@ -67,11 +54,12 @@ export default function HowItWorks() {
 
             <div className="grid grid-cols-4 gap-8">
               {steps.map((step, index) => (
-                <motion.div
+                <ScrollReveal
                   key={index}
-                  initial={{ opacity: 0, x: -30 }}
-                  animate={isInView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.5, delay: index * 0.15 }}
+                  x={-30}
+                  distance={0}
+                  delay={index * 0.15}
+                  duration={0.5}
                   className="relative"
                 >
                   {/* Step Number Circle */}
@@ -97,7 +85,7 @@ export default function HowItWorks() {
                       <ChevronRight className="w-10 h-10 text-secondary/50" />
                     </div>
                   )}
-                </motion.div>
+                </ScrollReveal>
               ))}
             </div>
           </div>
@@ -106,11 +94,12 @@ export default function HowItWorks() {
         {/* Mobile & Tablet: Vertical Flow */}
         <div className="lg:hidden space-y-8">
           {steps.map((step, index) => (
-            <motion.div
+            <ScrollReveal
               key={index}
-              initial={{ opacity: 0, x: -30 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+              x={-30}
+              distance={0}
+              delay={index * 0.1}
+              duration={0.5}
               className="relative flex items-start space-x-4"
             >
               {/* Step Number Circle */}
@@ -127,7 +116,7 @@ export default function HowItWorks() {
                 </h3>
                 <p className="text-secondary leading-relaxed">{step.description}</p>
               </div>
-            </motion.div>
+            </ScrollReveal>
           ))}
         </div>
       </div>

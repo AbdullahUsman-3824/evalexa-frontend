@@ -1,15 +1,8 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
+import ScrollReveal from "./animations/ScrollReveal";
 import { CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 
 export default function ForUsers() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
   const recruiterBenefits = [
     "Save 90% of screening time with AI automation",
     "Access ranked candidates with match scores",
@@ -33,11 +26,9 @@ export default function ForUsers() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
           {/* For Recruiters - Dark Card */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6 }}
-            ref={ref}
+          <ScrollReveal
+            x={-30}
+            distance={0}
             className="bg-midnight text-white rounded-2xl p-8 lg:p-10 shadow-xl"
           >
             <div className="mb-8">
@@ -55,37 +46,36 @@ export default function ForUsers() {
 
             <ul className="space-y-4">
               {recruiterBenefits.map((benefit, index) => (
-                <motion.li
+                <ScrollReveal
                   key={index}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={isInView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.4, delay: 0.1 * index }}
+                  as="li"
+                  x={-20}
+                  distance={0}
+                  duration={0.4}
+                  delay={0.1 * index}
                   className="flex items-start space-x-3"
                 >
                   <CheckCircle2 className="w-6 h-6 text-success flex-shrink-0 mt-0.5" />
                   <span className="text-white/90 leading-relaxed">
                     {benefit}
                   </span>
-                </motion.li>
+                </ScrollReveal>
               ))}
             </ul>
 
             <Link href="/signup">
-              <motion.div
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                className="block w-full text-center mt-8 px-6 py-4 bg-primary text-midnight font-semibold rounded-lg hover:bg-primary/90 transition-colors duration-200 cursor-pointer"
+              <div
+                className="block w-full text-center mt-8 px-6 py-4 bg-primary text-midnight font-semibold rounded-lg hover:bg-primary/90 hover:scale-[1.03] active:scale-[0.97] transition-[background-color,transform] duration-200 cursor-pointer"
               >
                 Start Recruiting
-              </motion.div>
+              </div>
             </Link>
-          </motion.div>
+          </ScrollReveal>
 
           {/* For Candidates - Light Card */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6 }}
+          <ScrollReveal
+            x={30}
+            distance={0}
             className="bg-white border-2 border-slate/20 rounded-2xl p-8 lg:p-10 shadow-xl"
           >
             <div className="mb-8">
@@ -103,31 +93,31 @@ export default function ForUsers() {
 
             <ul className="space-y-4">
               {candidateBenefits.map((benefit, index) => (
-                <motion.li
+                <ScrollReveal
                   key={index}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={isInView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.4, delay: 0.1 * index }}
+                  as="li"
+                  x={20}
+                  distance={0}
+                  duration={0.4}
+                  delay={0.1 * index}
                   className="flex items-start space-x-3"
                 >
                   <CheckCircle2 className="w-6 h-6 text-success flex-shrink-0 mt-0.5" />
                   <span className="text-midnight/90 leading-relaxed">
                     {benefit}
                   </span>
-                </motion.li>
+                </ScrollReveal>
               ))}
             </ul>
 
             <Link href="/signup">
-              <motion.div
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                className="block w-full text-center mt-8 px-6 py-4 bg-midnight text-white font-semibold rounded-lg hover:bg-navy transition-colors duration-200 cursor-pointer"
+              <div
+                className="block w-full text-center mt-8 px-6 py-4 bg-midnight text-white font-semibold rounded-lg hover:bg-navy hover:scale-[1.03] active:scale-[0.97] transition-[background-color,transform] duration-200 cursor-pointer"
               >
                 Find Jobs
-              </motion.div>
+              </div>
             </Link>
-          </motion.div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

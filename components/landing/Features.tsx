@@ -1,8 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
+import ScrollReveal from "./animations/ScrollReveal";
 import {
   FileSearch,
   BarChart2,
@@ -13,9 +9,6 @@ import {
 } from "lucide-react";
 
 export default function Features() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
   const features = [
     {
       icon: FileSearch,
@@ -56,15 +49,10 @@ export default function Features() {
   ];
 
   return (
-    <section id="features" ref={ref} className="bg-white py-20 md:py-32">
+    <section id="features" className="bg-white py-20 md:py-32">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
+        <ScrollReveal className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-midnight mb-4">
             Everything You Need to Hire Right
           </h2>
@@ -72,18 +60,17 @@ export default function Features() {
             Powerful features designed to streamline your recruitment process
             and help you find the perfect candidates.
           </p>
-        </motion.div>
+        </ScrollReveal>
 
         {/* Features Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {features.map((feature, index) => (
-            <motion.div
+            <ScrollReveal
               key={index}
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              whileHover={{ y: -8, transition: { duration: 0.3 } }}
-              className="group bg-white border border-slate/20 rounded-xl p-6 hover:shadow-xl hover:border-primary/30 transition-all duration-300 cursor-pointer"
+              delay={index * 0.1}
+              duration={0.5}
+              distance={30}
+              className="group bg-white border border-slate/20 rounded-xl p-6 hover:-translate-y-2 hover:shadow-xl hover:border-primary/30 transition-all duration-300 cursor-pointer"
             >
               {/* Icon */}
               <div className="mb-5">
@@ -99,7 +86,7 @@ export default function Features() {
               <p className="text-slate leading-relaxed">
                 {feature.description}
               </p>
-            </motion.div>
+            </ScrollReveal>
           ))}
         </div>
       </div>

@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { Mail, Globe, Share2, MessageCircle } from "lucide-react";
 
 export default function Footer() {
@@ -58,16 +55,14 @@ export default function Footer() {
             {/* Social Links */}
             <div className="flex space-x-4">
               {socialLinks.map((social) => (
-                <motion.a
+                <a
                   key={social.name}
                   href={social.href}
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="w-10 h-10 bg-navy hover:bg-primary flex items-center justify-center rounded-lg transition-colors duration-200"
+                  className="w-10 h-10 bg-navy hover:bg-primary hover:scale-110 active:scale-95 flex items-center justify-center rounded-lg transition-[background-color,transform] duration-200"
                   aria-label={social.name}
                 >
                   <social.icon className="w-5 h-5" />
-                </motion.a>
+                </a>
               ))}
             </div>
           </div>
