@@ -39,7 +39,7 @@ const navSections: NavSection[] = [
         href: "/recruiter/dashboard",
         icon: LayoutDashboard,
       },
-      { label: "Analytics", href: "/recruiter/analytics", icon: BarChart2 },
+      // { label: "Analytics", href: "/recruiter/analytics", icon: BarChart2 },
     ],
   },
   {

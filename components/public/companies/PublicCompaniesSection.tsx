@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import BackButton from "@/components/public/BackButton";
 import { useState } from "react";
 import { Building2, MapPin, Users } from "lucide-react";
 import { useGetPublicCompaniesQuery } from "@/store/api/companyApi";
@@ -98,6 +99,8 @@ export default function PublicCompaniesSection() {
   return (
     <main className="min-h-screen bg-surface px-6 py-8">
       <div className="mx-auto max-w-6xl space-y-5">
+        <BackButton fallbackHref="/" label="Back" />
+
         {/* Header Section */}
         <div>
           <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-slate">

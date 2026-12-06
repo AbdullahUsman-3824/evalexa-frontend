@@ -77,7 +77,7 @@ export default function ShortlistedPage() {
   return (
     // The recruiter layout already renders a 4rem top bar, so this fills the
     // remaining viewport height exactly (no extra scrolling / dead space).
-    <div className="flex min-h-[calc(100vh-4rem)] flex-col bg-[#F4F7FF]">
+    <div className="flex min-h-[calc(100vh-4rem)] min-w-0 flex-col overflow-x-clip bg-[#F4F7FF]">
       {/* ── Toast ──────────────────────────────────────────────────────────── */}
       <AnimatePresence>
         {toast && (
@@ -87,7 +87,7 @@ export default function ShortlistedPage() {
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: 100, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className={`fixed top-20 right-5 z-60 flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg text-white text-[13px] font-medium max-w-xs ${
+            className={`fixed top-20 right-4 left-4 sm:left-auto sm:right-5 z-60 flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg text-white text-[13px] font-medium sm:max-w-xs ${
               toast.type === "error"
                 ? "bg-[#E63946]"
                 : toast.type === "info"
@@ -166,7 +166,7 @@ export default function ShortlistedPage() {
       </header>
 
       {/* ── Content ────────────────────────────────────────────────────────── */}
-      <main className="flex flex-1 flex-col px-4 py-5 sm:px-6">
+      <main className="flex min-w-0 flex-1 flex-col px-4 py-5 sm:px-6">
         <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-4">
           {/* Toolbar: stats · sort · candidate pool toggle */}
           <div className="flex flex-wrap items-center justify-between gap-3">

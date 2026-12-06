@@ -1,10 +1,10 @@
-'use client'
+"use client";
 
-import { X, Search, CheckCircle, Loader2 } from 'lucide-react'
-import { motion } from 'framer-motion'
-import type { RejectedPanelProps } from '@/lib/types/shortlist.types'
-import RejectedCandidateRow from './RejectedCandidateRow'
-import BulkSelector from './BulkSelector'
+import { X, Search, CheckCircle, Loader2 } from "lucide-react";
+import { motion } from "framer-motion";
+import type { RejectedPanelProps } from "@/lib/types/shortlist.types";
+import RejectedCandidateRow from "./RejectedCandidateRow";
+import BulkSelector from "./BulkSelector";
 
 export default function RejectedPanel({
   rejected,
@@ -23,11 +23,11 @@ export default function RejectedPanel({
 }: RejectedPanelProps) {
   return (
     <motion.div
-      initial={{ x: 380, opacity: 0 }}
-      animate={{ x: 0, opacity: 1 }}
-      exit={{ x: 380, opacity: 0 }}
-      transition={{ duration: 0.28, ease: 'easeOut' }}
-      className="w-[380px] flex-shrink-0 bg-white rounded-xl border border-[#E2E8F0] flex flex-col max-h-[calc(100vh-190px)] overflow-hidden"
+      initial={{ y: 16, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      exit={{ y: 16, opacity: 0 }}
+      transition={{ duration: 0.28, ease: "easeOut" }}
+      className="w-full lg:w-[380px] lg:shrink-0 bg-white rounded-xl border border-[#E2E8F0] flex flex-col max-h-[70vh] lg:max-h-[calc(100vh-190px)] overflow-hidden"
     >
       {/* Header — lighter, less imposing */}
       <div className="px-4 py-3.5 border-b border-[#F0F4FA] flex items-center justify-between shrink-0">
@@ -61,7 +61,7 @@ export default function RejectedPanel({
             type="text"
             placeholder="Search by name or email..."
             value={search}
-            onChange={e => onSearchChange(e.target.value)}
+            onChange={(e) => onSearchChange(e.target.value)}
             className="text-[13px] bg-transparent outline-none w-full text-[#0D1B2A] placeholder:text-[#9AA5B8]"
           />
         </div>
@@ -91,13 +91,17 @@ export default function RejectedPanel({
             <div className="w-10 h-10 bg-[#E1F5EE] rounded-full flex items-center justify-center mx-auto mb-3">
               <CheckCircle size={18} className="text-[#00B37E]" />
             </div>
-            <p className="text-[#0D1B2A] text-[13px] font-medium">All caught up</p>
+            <p className="text-[#0D1B2A] text-[13px] font-medium">
+              All caught up
+            </p>
             <p className="text-[#6B7A99] text-[12px] mt-1">
-              {search ? 'No candidates match your search' : 'No candidates in the pool'}
+              {search
+                ? "No candidates match your search"
+                : "No candidates in the pool"}
             </p>
           </div>
         ) : (
-          rejected.map(candidate => (
+          rejected.map((candidate) => (
             <RejectedCandidateRow
               key={candidate.id}
               candidate={candidate}
@@ -109,5 +113,5 @@ export default function RejectedPanel({
         )}
       </div>
     </motion.div>
-  )
+  );
 }

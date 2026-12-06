@@ -21,11 +21,11 @@ export default function RecruiterLayout({
           onClose={() => setSidebarOpen(false)}
         />
         {/* Main Content Area */}
-        <div className="lg:ml-60 min-h-screen flex flex-col">
+        <div className="lg:ml-60 min-h-screen min-w-0 flex flex-col overflow-x-clip">
           {/* Top Navigation */}
           <RecruiterTopNav onMenuClick={() => setSidebarOpen(!sidebarOpen)} />
           {/* Page Content */}
-          <main className="flex-1">{children}</main>
+          <main className="min-w-0 flex-1">{children}</main>
         </div>
       </div>
     </ProtectedRoute>

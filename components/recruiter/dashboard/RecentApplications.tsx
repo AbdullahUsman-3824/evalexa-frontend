@@ -102,7 +102,7 @@ export default function RecentApplications() {
   };
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 p-6">
+    <div className="min-w-0 bg-white rounded-xl border border-gray-200 p-4 sm:p-6">
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <h2 className="font-syne text-xl font-semibold text-midnight">
@@ -122,59 +122,61 @@ export default function RecentApplications() {
         {applications.map((application, index) => (
           <motion.div
             key={application.id}
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: index * 0.08 }}
-            className="flex items-center gap-4 p-3 rounded-lg border border-gray-200 hover:border-primary/30 hover:bg-surface/50 transition-all"
+            className="flex flex-col gap-3 rounded-lg border border-gray-200 p-3 transition-all hover:border-primary/30 hover:bg-surface/50 sm:flex-row sm:items-center sm:gap-4"
           >
-            {/* Avatar */}
-            <div
-              className={`shrink-0 w-11 h-11 ${application.avatarColor} rounded-full flex items-center justify-center text-white font-semibold text-sm`}
-            >
-              {application.initials}
+            {/* Row 1: avatar + info + score */}
+            <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
+              <div
+                className={`shrink-0 w-11 h-11 ${application.avatarColor} rounded-full flex items-center justify-center text-white font-semibold text-sm`}
+              >
+                {application.initials}
+              </div>
+
+              <div className="min-w-0 flex-1">
+                <h3 className="font-semibold text-midnight text-sm truncate">
+                  {application.candidateName}
+                </h3>
+                <p className="text-slate text-xs truncate">
+                  {application.role}
+                </p>
+              </div>
+
+              <div
+                className={`shrink-0 px-2.5 py-1 rounded-full text-xs font-semibold border ${getMatchScoreColor(
+                  application.matchScore,
+                )}`}
+              >
+                {application.matchScore}%
+              </div>
             </div>
 
-            {/* Candidate Info */}
-            <div className="flex-1 min-w-0">
-              <h3 className="font-semibold text-midnight text-sm truncate">
-                {application.candidateName}
-              </h3>
-              <p className="text-slate text-xs truncate">{application.role}</p>
+            {/* Row 2 (mobile) / same line (desktop): status + time + button */}
+            <div className="flex items-center justify-between gap-3 sm:justify-end sm:gap-4">
+              <span
+                className={`shrink-0 px-2.5 py-1 text-xs font-medium rounded-full ${getStatusColor(
+                  application.status,
+                )}`}
+              >
+                {application.status}
+              </span>
+
+              <span className="hidden sm:block shrink-0 text-slate text-xs">
+                {application.appliedTime}
+              </span>
+
+              <button
+                onClick={() =>
+                  router.push(`/recruiter/applicants/${application.id}`)
+                }
+                className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 bg-primary hover:bg-blue-600 text-white text-xs font-medium rounded-lg transition-colors"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                Review
+              </button>
             </div>
-
-            {/* Match Score Badge */}
-            <div
-              className={`shrink-0 px-2.5 py-1 rounded-full text-xs font-semibold border ${getMatchScoreColor(
-                application.matchScore,
-              )}`}
-            >
-              {application.matchScore}%
-            </div>
-
-            {/* Status Badge */}
-            <span
-              className={`shrink-0 px-2.5 py-1 text-xs font-medium rounded-full ${getStatusColor(
-                application.status,
-              )}`}
-            >
-              {application.status}
-            </span>
-
-            {/* Applied Time */}
-            <span className="hidden sm:block shrink-0 text-slate text-xs">
-              {application.appliedTime}
-            </span>
-
-            {/* Review Button */}
-            <button
-              onClick={() =>
-                router.push(`/recruiter/applicants/${application.id}`)
-              }
-              className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 bg-primary hover:bg-blue-600 text-white text-xs font-medium rounded-lg transition-colors"
-            >
-              <FileText className="w-3.5 h-3.5" />
-              Review
-            </button>
           </motion.div>
         ))}
       </div>
