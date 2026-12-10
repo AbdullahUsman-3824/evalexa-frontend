@@ -6,13 +6,17 @@ import { motion } from "framer-motion";
 import {
   User,
   Mail,
-  Phone,
+  // Phone,
   Lock,
   ShieldCheck,
   Loader2,
   CheckCircle2,
 } from "lucide-react";
 import Link from "next/link";
+import PhoneInput, {
+  COUNTRIES,
+  DEFAULT_COUNTRY_ISO,
+} from "@/components/ui/PhoneInput";
 import FormInput from "@/components/ui/FormInput";
 import RoleSelector from "@/components/auth/RoleSelector";
 import SocialLogin from "@/components/auth/SocialLogin";
@@ -33,7 +37,7 @@ type SignupErrors = {
 };
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE_REGEX = /^\+?\d{7,15}$/;
+const PHONE_REGEX = /^\+\d{8,15}$/;
 const PENDING_SIGNUP_KEY = "pending_signup";
 
 function getInitialErrors(): SignupErrors {
@@ -56,6 +60,7 @@ export default function SignupForm() {
     fullName: "",
     email: "",
     phone: "",
+    phoneCountry: DEFAULT_COUNTRY_ISO,
     password: "",
     confirmPassword: "",
     role: null as "recruiter" | "candidate" | null,
@@ -91,12 +96,13 @@ export default function SignupForm() {
   const wait = (duration: number) =>
     new Promise((resolve) => setTimeout(resolve, duration));
 
-  const normalizePhone = (value: string) =>
-    value.replace(/[\s().-]/g, "");
+  const selectedCountry =
+    COUNTRIES.find((c) => c.iso === formData.phoneCountry) ?? COUNTRIES[0];
 
-  const handlePhoneChange = (value: string) => {
-    const sanitizedPhone = value.replace(/[^\d+().\s-]/g, "");
-    setFormData({ ...formData, phone: sanitizedPhone });
+  // +<country code> + national digits (leading 0 removed, e.g. 0300… → 300…)
+  const buildFullPhone = () => {
+    const nationalDigits = formData.phone.replace(/\D/g, "").replace(/^0+/, "");
+    return nationalDigits ? `${selectedCountry.dial}${nationalDigits}` : "";
   };
 
   const passwordsMatch =
@@ -110,7 +116,7 @@ export default function SignupForm() {
 
     const trimmedFullName = formData.fullName.trim();
     const trimmedEmail = formData.email.trim().toLowerCase();
-    const normalizedPhone = normalizePhone(formData.phone.trim());
+    const normalizedPhone = buildFullPhone();
 
     if (!trimmedFullName) {
       nextErrors.fullName = "Full name is required.";
@@ -125,7 +131,7 @@ export default function SignupForm() {
     if (!normalizedPhone) {
       nextErrors.phone = "Phone number is required.";
     } else if (!PHONE_REGEX.test(normalizedPhone)) {
-      nextErrors.phone = "Enter a valid phone number (7-15 digits).";
+      nextErrors.phone = `Enter a valid phone number for ${selectedCountry.name} (${selectedCountry.dial}).`;
     }
 
     if (!formData.password) {
@@ -266,16 +272,18 @@ export default function SignupForm() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.35 }}
         >
-          <FormInput
+          <PhoneInput
             label="Phone Number"
-            type="tel"
             name="phone"
-            placeholder="+12025550147"
-            icon={Phone}
+            countryIso={formData.phoneCountry}
+            onCountryChange={(iso) =>
+              setFormData((prev) => ({ ...prev, phoneCountry: iso }))
+            }
             value={formData.phone}
-            onChange={handlePhoneChange}
+            onChange={(value) =>
+              setFormData((prev) => ({ ...prev, phone: value }))
+            }
             error={errors.phone}
-            required
           />
         </motion.div>
 

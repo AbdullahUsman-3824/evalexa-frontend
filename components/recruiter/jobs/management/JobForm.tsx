@@ -401,7 +401,7 @@ export default function JobForm({ mode, data }: JobFormProps) {
   })();
 
   return (
-    <div className="p-6 text-midnight">
+    <div className="p-4 sm:p-6 text-midnight">
       <div className="mx-auto max-w-7xl space-y-6">
         {/* Header */}
         <div>
@@ -432,24 +432,24 @@ export default function JobForm({ mode, data }: JobFormProps) {
         </AnimatePresence>
 
         {/* Navigation */}
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <button
             type="button"
             onClick={() => void submitJob("DRAFT")}
             disabled={isSubmitting}
-            className="rounded-lg border border-slate/25 px-4 py-2 text-sm font-semibold text-midnight hover:bg-slate/5 disabled:cursor-not-allowed disabled:opacity-50"
+            className="w-full rounded-lg border border-slate/25 px-4 py-2 text-sm font-semibold text-midnight hover:bg-slate/5 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
           >
             Save as draft
           </button>
 
-          <div className="flex items-center gap-2">
+          <div className="flex w-full items-center gap-2 sm:w-auto">
             <button
               type="button"
               disabled={currentStep === 1}
               onClick={() =>
                 setCurrentStep((prev) => Math.max(1, prev - 1) as 1 | 2 | 3 | 4)
               }
-              className="flex w-28 items-center justify-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-40 sm:w-28 sm:flex-none"
             >
               <ChevronLeft className="h-4 w-4" />
               Back
@@ -461,7 +461,7 @@ export default function JobForm({ mode, data }: JobFormProps) {
               onClick={() =>
                 setCurrentStep((prev) => Math.min(4, prev + 1) as 1 | 2 | 3 | 4)
               }
-              className="flex w-28 items-center justify-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-40 sm:w-28 sm:flex-none"
             >
               Continue
               <ChevronRight className="h-4 w-4" />

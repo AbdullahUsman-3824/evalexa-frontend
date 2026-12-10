@@ -10,7 +10,7 @@ export default function RecruiterDashboard() {
   return (
     <CompanyGuard featureHint="recruiter dashboard">
       <div className="min-h-screen bg-surface">
-        <div className="max-w-[1600px] mx-auto p-6 space-y-6">
+        <div className="max-w-[1600px] mx-auto p-4 sm:p-6 space-y-6">
           {/* Welcome Banner */}
           <WelcomeBanner />
 

@@ -129,8 +129,9 @@ const textareaBaseClass =
 function FieldError({ message }: { message?: string }) {
   return (
     <p
-      className={`mt-1 text-xs text-danger transition-opacity duration-150 ${message ? "opacity-100" : "opacity-0"
-        }`}
+      className={`mt-1 text-xs text-danger transition-opacity duration-150 ${
+        message ? "opacity-100" : "opacity-0"
+      }`}
       aria-live="polite"
     >
       {message ?? "placeholder"}
@@ -702,61 +703,15 @@ export default function JobApplicationForm({
             </div>
           </div>
 
-          <div className="relative w-full sm:w-auto">
+          <div className="w-full sm:w-auto">
             <button
               type="button"
-              onClick={() => setIsImportMenuOpen((prev) => !prev)}
+              onClick={() => autofillInputRef.current?.click()}
               disabled={isBusy}
-              className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2 text-[14px] font-medium text-white shadow-[0_4px_12px_rgba(30,111,255,0.3)] disabled:cursor-not-allowed disabled:opacity-60"
-              aria-expanded={isImportMenuOpen}
-              aria-haspopup="menu"
+              className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#1E6FFF] px-5 py-2 text-[14px] font-medium text-white shadow-[0_4px_12px_rgba(30,111,255,0.3)] transition-all duration-200 hover:-translate-y-px hover:bg-[#1660E0] hover:shadow-[0_6px_16px_rgba(30,111,255,0.4)] active:translate-y-0 active:bg-[#1250C0] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:bg-[#1E6FFF] sm:w-auto"
             >
-              Import resume from
-              <ChevronDown
-                size={16}
-                className={`transition-transform ${isImportMenuOpen ? "rotate-180" : "rotate-0"}`}
-              />
+              Import resume
             </button>
-
-            {isImportMenuOpen && (
-              <div
-                className="absolute right-0 z-20 mt-2 w-full min-w-56 rounded-lg border border-border bg-white p-1 shadow-lg sm:w-56"
-                role="menu"
-              >
-                <button
-                  type="button"
-                  onClick={() => handleImportSourceSelect("device")}
-                  className="block w-full rounded-md px-3 py-2 text-left text-sm text-midnight transition hover:bg-surface"
-                  role="menuitem"
-                >
-                  This device
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleImportSourceSelect("google-drive")}
-                  className="block w-full rounded-md px-3 py-2 text-left text-sm text-slate transition hover:bg-surface"
-                  role="menuitem"
-                >
-                  Google Drive (Coming soon)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleImportSourceSelect("dropbox")}
-                  className="block w-full rounded-md px-3 py-2 text-left text-sm text-slate transition hover:bg-surface"
-                  role="menuitem"
-                >
-                  Dropbox (Coming soon)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleImportSourceSelect("linkedin")}
-                  className="block w-full rounded-md px-3 py-2 text-left text-sm text-slate transition hover:bg-surface"
-                  role="menuitem"
-                >
-                  LinkedIn (Coming soon)
-                </button>
-              </div>
-            )}
           </div>
         </div>
 
@@ -1389,12 +1344,13 @@ export default function JobApplicationForm({
                   if (isBusy) return;
                   handleResumeSelected(e.dataTransfer.files?.[0] ?? null);
                 }}
-                className={`flex min-h-32.5 flex-col items-center justify-center gap-2 rounded-[12px] border-2 border-dashed p-8 text-center transition-transform duration-150 ${isDragOver
-                  ? "scale-105 border-[#1E6FFF] bg-[#EEF4FF]"
-                  : resumeFile
-                    ? "border-[1.5px] border-[#00B37E] bg-[#F0FBF6]"
-                    : "border-[#C5D5F0] bg-[#F5F8FF]"
-                  } ${isBusy ? "pointer-events-none opacity-75" : ""}`}
+                className={`flex min-h-32.5 flex-col items-center justify-center gap-2 rounded-[12px] border-2 border-dashed p-8 text-center transition-transform duration-150 ${
+                  isDragOver
+                    ? "scale-105 border-[#1E6FFF] bg-[#EEF4FF]"
+                    : resumeFile
+                      ? "border-[1.5px] border-[#00B37E] bg-[#F0FBF6]"
+                      : "border-[#C5D5F0] bg-[#F5F8FF]"
+                } ${isBusy ? "pointer-events-none opacity-75" : ""}`}
               >
                 {isParsing ? (
                   <div className="flex items-center justify-center gap-2 text-sm text-[#1E6FFF]">

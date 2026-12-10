@@ -72,10 +72,10 @@ export default function CompanyHeader({
         {/* Top Section - Company Info & Actions */}
         <div className="flex flex-col lg:flex-row items-start justify-between gap-6 mb-8">
           {/* Left - Company Info */}
-          <div className="flex items-start gap-6">
+          <div className="flex w-full min-w-0 items-start gap-4 sm:gap-6 lg:w-auto">
             {/* Company Logo */}
             <div
-              className="relative cursor-pointer"
+              className="relative shrink-0 cursor-pointer"
               onClick={() =>
                 router.push("/recruiter/profile/edit?tab=branding")
               }
@@ -88,10 +88,10 @@ export default function CompanyHeader({
                   alt={`${company.name} Logo`}
                   width={80}
                   height={80}
-                  className="w-20 h-20 rounded-full object-cover"
+                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover"
                 />
               ) : (
-                <div className="w-20 h-20 rounded-full bg-linear-to-br from-primary to-cyan flex items-center justify-center">
+                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-linear-to-br from-primary to-cyan flex items-center justify-center">
                   <span className="text-white font-syne font-bold text-2xl uppercase">
                     {company.name.substring(0, 2)}
                   </span>
@@ -111,8 +111,8 @@ export default function CompanyHeader({
             </div>
 
             {/* Company Details */}
-            <div>
-              <h1 className="font-syne text-white text-3xl font-semibold mb-2">
+            <div className="min-w-0 flex-1">
+              <h1 className="font-syne text-white text-2xl sm:text-3xl font-semibold mb-2 break-words">
                 {company.name}
               </h1>
 
@@ -138,7 +138,7 @@ export default function CompanyHeader({
                   {company.size && `${getCompanySize(company.size)} employees`}
                 </p>
 
-                <div className="flex items-center gap-4">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                   {company.website && (
                     <a
                       href={
@@ -148,7 +148,7 @@ export default function CompanyHeader({
                       }
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-1.5 text-cyan hover:text-cyan/80 transition-colors"
+                      className="flex min-w-0 items-center gap-1.5 text-cyan hover:text-cyan/80 transition-colors break-all"
                     >
                       <Globe className="w-4 h-4" />
                       {company.website.replace(/^https?:\/\//, "")}
@@ -166,10 +166,11 @@ export default function CompanyHeader({
           </div>
 
           {/* Right - Actions */}
-          <div className="flex flex-wrap gap-3">
+          {/* Right - Actions */}
+          <div className="flex w-full flex-wrap gap-3 sm:w-auto">
             <button
               onClick={() => router.push("/recruiter/profile/edit")}
-              className="flex items-center gap-2 px-5 py-2.5 bg-primary hover:bg-primary/80 text-midnight rounded-lg font-medium text-sm transition-colors"
+              className="flex flex-1 items-center justify-center gap-2 px-5 py-2.5 bg-primary hover:bg-primary/80 text-midnight rounded-lg font-medium text-sm transition-colors sm:flex-none"
             >
               <Edit className="w-4 h-4" />
               Edit Profile
@@ -178,7 +179,7 @@ export default function CompanyHeader({
               onClick={() =>
                 window.open(`/companies/${company.slug}`, "_blank")
               }
-              className="flex items-center gap-2 px-5 py-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-lg font-medium text-sm transition-colors"
+              className="flex flex-1 items-center justify-center gap-2 px-5 py-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-lg font-medium text-sm transition-colors sm:flex-none"
             >
               <Eye className="w-4 h-4" />
               Preview Public Profile

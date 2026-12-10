@@ -15,34 +15,45 @@ const STEPS = [
 
 export default function StepIndicator({ currentStep }: StepIndicatorProps) {
   return (
-    <div className="flex items-center justify-center gap-0 py-4 w-full">
+    <ol className="flex w-full items-center py-4 sm:justify-center">
       {STEPS.map((step, index) => {
         const isActive = currentStep === step.id;
         const isComplete = currentStep > step.id;
+        const isLast = index === STEPS.length - 1;
+
         return (
-          <div key={step.id} className="flex items-center">
-            <div className="flex items-center gap-2">
+          <li
+            key={step.id}
+            aria-current={isActive ? "step" : undefined}
+            className={`flex items-center ${isLast ? "" : "min-w-0 flex-1 sm:flex-none"}`}
+          >
+            <div className="flex shrink-0 items-center gap-2">
               <div
                 className={`
-                  flex h-7 w-7 items-center justify-center rounded-full text-xs font-medium transition-all
-                  ${isComplete
-                    ? "bg-success/15 text-success"
-                    : isActive
-                      ? "bg-primary text-white"
-                      : "bg-muted border border-border text-muted-foreground"
+                  flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-medium transition-all
+                  ${
+                    isComplete
+                      ? "bg-success/15 text-success"
+                      : isActive
+                        ? "bg-primary text-white"
+                        : "bg-muted border border-border text-muted-foreground"
                   }
                 `}
               >
                 {isComplete ? <Check className="h-3 w-3" /> : step.id}
               </div>
+
+              {/* On phones only the active step shows its label */}
               <span
                 className={`
-                  text-sm whitespace-nowrap transition-colors
-                  ${isActive
-                    ? "text-primary font-medium"
-                    : isComplete
-                      ? "text-success"
-                      : "text-muted-foreground"
+                  whitespace-nowrap text-sm transition-colors
+                  ${isActive ? "inline" : "hidden sm:inline"}
+                  ${
+                    isActive
+                      ? "text-primary font-medium"
+                      : isComplete
+                        ? "text-success"
+                        : "text-muted-foreground"
                   }
                 `}
               >
@@ -50,18 +61,18 @@ export default function StepIndicator({ currentStep }: StepIndicatorProps) {
               </span>
             </div>
 
-            {index < STEPS.length - 1 && (
+            {!isLast && (
               <div
                 className={`
-                  mx-2 h-px w-10 rounded-full transition-colors
+                  mx-1.5 h-px min-w-2 flex-1 rounded-full transition-colors sm:mx-2 sm:w-10 sm:flex-none
                   ${isComplete ? "bg-success/40" : "bg-border"}
                 `}
                 aria-hidden
               />
             )}
-          </div>
+          </li>
         );
       })}
-    </div>
+    </ol>
   );
 }

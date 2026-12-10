@@ -1,6 +1,7 @@
 "use client";
 
 import { Syne } from "next/font/google";
+import BackButton from "@/components/public/BackButton";
 
 const syne = Syne({ subsets: ["latin"], weight: ["700", "800"] });
 
@@ -41,6 +42,11 @@ export default function JobApplyHeader({
   return (
     <header className="w-full border-b border-[rgba(255,255,255,0.08)] bg-[#0D1B2A] px-4 pb-8 pt-8 text-center">
       <div className="mx-auto max-w-3xl">
+
+        {/* Back */}
+        <div className="mb-4 text-left">
+          <BackButton fallbackHref="/jobs" label="Back to jobs" variant="dark" />
+        </div>
 
         {/* Hyrvanta brand */}
         <p className={`${syne.className} mb-5 text-[26px] font-bold tracking-tight`}>
