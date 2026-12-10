@@ -27,7 +27,7 @@ export default function Hero() {
             </h1>
 
             <p className="text-lg sm:text-xl text-secondary max-w-2xl animate-fade-up anim-delay-400">
-              Evalexa helps you hire faster with AI screening, candidate
+              Hyrvanta helps you hire faster with AI screening, candidate
               ranking, and interview support, while also letting you explore
               jobs and companies before you sign in.
             </p>
@@ -58,7 +58,7 @@ export default function Hero() {
               <div className="relative aspect-[16/10] w-full">
                 <Image
                   src="/preview/dashboard.png"
-                  alt="Evalexa recruiter dashboard preview"
+                  alt="Hyrvanta recruiter dashboard preview"
                   fill
                   priority
                   sizes="(min-width: 1024px) 42rem, 100vw"

@@ -167,7 +167,7 @@ export default function InterviewInfo({
         {interviewType === "AI Interview" && (
           <div className="rounded-lg border border-cyan/20 bg-cyan/5 p-4">
             <p className="mb-3 text-sm text-midnight">
-              Interview will be conducted on the Evalexa platform with
+              Interview will be conducted on the Hyrvanta platform with
               AI-powered assessments.
             </p>
             <button className="flex items-center gap-2 rounded-lg bg-cyan px-4 py-2 font-semibold text-white transition hover:bg-cyan/90">

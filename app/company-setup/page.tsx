@@ -203,7 +203,7 @@ export default function CompanySetupPage() {
             Set up your company
           </h1>
           <p className="text-slate">
-            Tell us about your organization to personalize your Evalexa
+            Tell us about your organization to personalize your Hyrvanta
             workspace.
           </p>
         </div>

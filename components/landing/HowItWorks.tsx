@@ -19,7 +19,7 @@ export default function HowItWorks() {
       number: "03",
       title: "AI Screens & Ranks",
       description:
-        "Evalexa automatically screens resumes, ranks candidates by fit, and conducts initial AI interviews.",
+        "Hyrvanta automatically screens resumes, ranks candidates by fit, and conducts initial AI interviews.",
     },
     {
       number: "04",
@@ -38,7 +38,7 @@ export default function HowItWorks() {
         {/* Section Header */}
         <ScrollReveal className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-4">
-            How Evalexa Works
+            How Hyrvanta Works
           </h2>
           <p className="text-lg text-secondary max-w-2xl mx-auto">
             Four simple steps to transform your hiring process and find the best

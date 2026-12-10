@@ -42,10 +42,10 @@ export default function JobApplyHeader({
     <header className="w-full border-b border-[rgba(255,255,255,0.08)] bg-[#0D1B2A] px-4 pb-8 pt-8 text-center">
       <div className="mx-auto max-w-3xl">
 
-        {/* Evalexa brand */}
+        {/* Hyrvanta brand */}
         <p className={`${syne.className} mb-5 text-[26px] font-bold tracking-tight`}>
-          <span className="text-white">Eval</span>
-          <span className="text-[#1E6FFF]">exa</span>
+          <span className="text-white">Hyr</span>
+          <span className="text-[#1E6FFF]">vanta</span>
         </p>
 
         {/* Company logo + name */}

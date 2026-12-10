@@ -14,7 +14,7 @@ export default function CompanyPrefsTab() {
   const [minScore, setMinScore] = useState(70);
   const [autoReject, setAutoReject] = useState(true);
   const [autoRejectScore, setAutoRejectScore] = useState(45);
-  const [signature, setSignature] = useState("Best regards,\nEvalexa Talent Team");
+  const [signature, setSignature] = useState("Best regards,\nHyrvanta Talent Team");
   const [duration, setDuration] = useState<(typeof durations)[number]>("45 minutes");
   const [startTime, setStartTime] = useState("09:00");
   const [endTime, setEndTime] = useState("17:00");

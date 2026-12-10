@@ -5,7 +5,7 @@ export default function Testimonials() {
   const testimonials = [
     {
       quote:
-        "Evalexa cut our hiring time by 75%. We now spend our time interviewing only the best-matched candidates instead of sifting through hundreds of resumes.",
+        "Hyrvanta cut our hiring time by 75%. We now spend our time interviewing only the best-matched candidates instead of sifting through hundreds of resumes.",
       name: "Sarah Johnson",
       role: "Head of Talent",
       company: "TechCorp",

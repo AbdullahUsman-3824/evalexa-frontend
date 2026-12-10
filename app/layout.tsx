@@ -24,9 +24,13 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Evalexa | AI-Powered Recruitment Platform",
+  title: {
+    default: "Hyrvanta | AI-Powered Recruitment Platform",
+    template: "%s | Hyrvanta",
+  },
+  
   description:
-    "Hire smarter and faster with Evalexa. Automate resume screening, rank top candidates, and conduct AI interviews.",
+    "Hire smarter and faster with Hyrvanta. Automate resume screening, rank top candidates, and conduct AI interviews.",
   icons: {
     icon: "/favicon.ico",
   },

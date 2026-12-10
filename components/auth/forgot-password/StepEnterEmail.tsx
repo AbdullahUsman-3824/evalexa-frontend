@@ -75,7 +75,7 @@ export default function StepEnterEmail({ onSubmitEmail }: StepEnterEmailProps) {
           Forgot your password?
         </h1>
         <p className="text-sm text-slate leading-relaxed max-w-md mx-auto">
-          Enter the email address linked to your Evalexa account and we&apos;ll
+          Enter the email address linked to your Hyrvanta account and we&apos;ll
           send you a reset link.
         </p>
       </div>

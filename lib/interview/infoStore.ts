@@ -7,7 +7,7 @@ export type StoredInterviewInfo = {
   candidateName: string;
 };
 
-const keyFor = (interviewId: string) => `evalexa:interview-info:${interviewId}`;
+const keyFor = (interviewId: string) => `hyrvanta:interview-info:${interviewId}`;
 
 export function saveInterviewInfo(info: StoredInterviewInfo): void {
   try {

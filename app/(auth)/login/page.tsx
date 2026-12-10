@@ -21,8 +21,8 @@ export default function LoginPage() {
               href="/"
               className="lg:hidden inline-flex items-center space-x-1 font-display text-3xl font-bold mb-6"
             >
-              <span className="text-midnight">Eval</span>
-              <span className="text-primary">exa</span>
+              <span className="text-midnight">Hyr</span>
+              <span className="text-primary">vanta</span>
             </Link>
 
             {/* Top Right Link */}
@@ -38,7 +38,7 @@ export default function LoginPage() {
 
             {/* Page Title */}
             <h1 className="text-3xl font-display font-bold text-midnight mb-3">
-              Sign in to Evalexa
+              Sign in to Hyrvanta
             </h1>
             <p className="text-slate">
               Welcome back! Enter your credentials to continue.

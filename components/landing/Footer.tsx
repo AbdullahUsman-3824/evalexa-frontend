@@ -28,7 +28,7 @@ export default function Footer() {
     { name: "Social", icon: Share2, href: "#social" },
     { name: "Community", icon: MessageCircle, href: "#community" },
     { name: "Website", icon: Globe, href: "#website" },
-    { name: "Email", icon: Mail, href: "mailto:hello@evalexa.com" },
+    { name: "Email", icon: Mail, href: "mailto:hello@hyrvanta.com" },
   ];
 
   return (
@@ -43,8 +43,8 @@ export default function Footer() {
               href="#"
               className="flex items-center space-x-1 font-display text-2xl font-bold mb-4"
             >
-              <span className="text-white">Eval</span>
-              <span className="text-primary">exa</span>
+              <span className="text-white">Hyr</span>
+              <span className="text-primary">vanta</span>
             </a>
 
             <p className="text-secondary text-sm leading-relaxed mb-6">
@@ -124,7 +124,7 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             {/* Copyright */}
             <p className="text-secondary text-sm text-center md:text-left">
-              &copy; {currentYear} Evalexa. All rights reserved.
+              &copy; {currentYear} Hyrvanta. All rights reserved.
             </p>
 
             {/* Legal Links */}

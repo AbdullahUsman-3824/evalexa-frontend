@@ -1,17 +1,17 @@
-**Evalexa Frontend**
+**Hyrvanta Frontend**
 
 ### AI-Powered Recruitment Platform
 
 > Hire smarter. Hire faster.
 
-**Live Application** → [evalexa.vercel.app](https://evalexa.vercel.app)  
-**Backend API** → [evalexa-backend.vercel.app](https://evalexa-backend.vercel.app)
+**Live Application** → [hyrvanta.vercel.app](https://hyrvanta.vercel.app)  
+**Backend API** → [hyrvanta-backend.vercel.app](https://hyrvanta-backend.vercel.app)
 
 ---
 
-### What is Evalexa?
+### What is Hyrvanta?
 
-Evalexa is a modern, AI-driven recruitment platform designed to remove the friction from hiring.  
+Hyrvanta is a modern, AI-driven recruitment platform designed to remove the friction from hiring.  
 It automates resume screening, intelligently ranks candidates, and runs structured AI interviews — so recruiters can focus on people instead of paperwork.
 
 The frontend is a polished Next.js application that delivers three distinct experiences:
@@ -135,5 +135,5 @@ Open → [http://localhost:3000](http://localhost:3000)
 
 ---
 
-**Evalexa**  
+**Hyrvanta**  
 Built to make hiring faster, fairer, and smarter.

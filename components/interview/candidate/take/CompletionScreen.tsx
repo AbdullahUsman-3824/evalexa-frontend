@@ -80,8 +80,8 @@ export function CompletionScreen({
       </div>
 
       <div className="mt-10">
-        <span className="text-white text-sm font-display font-bold">Eval</span>
-        <span className="text-cyan text-sm font-display font-bold">exa</span>
+        <span className="text-white text-sm font-display font-bold">Hyr</span>
+        <span className="text-cyan text-sm font-display font-bold">vanta</span>
       </div>
     </div>
   )

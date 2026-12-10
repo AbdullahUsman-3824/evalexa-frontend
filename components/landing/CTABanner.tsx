@@ -23,7 +23,7 @@ export default function CTABanner() {
 
           {/* Subtext */}
           <p className="text-lg sm:text-xl text-midnight max-w-2xl mx-auto">
-            Join 500+ companies using Evalexa to hire smarter, faster, and
+            Join 500+ companies using Hyrvanta to hire smarter, faster, and
             better. Start your free trial today — no credit card required.
           </p>
 

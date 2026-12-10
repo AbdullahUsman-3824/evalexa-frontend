@@ -1483,7 +1483,7 @@ export default function JobApplicationForm({
         <div className="mb-2 text-[12px] text-[#B0B8CC]">
           {jobData.description
             ? "Please review your details before submitting."
-            : "Applying for a role at Evalexa."}
+            : "Applying for a role at Hyrvanta."}
         </div>
         <div className="flex flex-wrap items-center justify-center gap-5 text-[13px] text-[#9BA3B2]">
           <a href="#" className="hover:underline">
@@ -1499,7 +1499,7 @@ export default function JobApplicationForm({
           </a>
         </div>
         <p className="mt-3 text-[12px] text-[#B0B8CC]">
-          Powered by <span className="font-medium text-primary">Evalexa</span> ·
+          Powered by <span className="font-medium text-primary">Hyrvanta</span> ·
           Cookie settings · Accessibility
         </p>
       </footer>

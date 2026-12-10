@@ -282,7 +282,7 @@ async function approveExtensionRequest(
   request.reviewer = {
     id: "recruiter_mock",
     fullName: "Mock Recruiter",
-    email: "recruiter@evalexa.example",
+    email: "recruiter@hyrvanta.example",
   };
   request.decisionNote = decisionNote?.trim() || null;
   request.invitation = {
@@ -323,7 +323,7 @@ async function rejectExtensionRequest(
   request.reviewer = {
     id: "recruiter_mock",
     fullName: "Mock Recruiter",
-    email: "recruiter@evalexa.example",
+    email: "recruiter@hyrvanta.example",
   };
   request.decisionNote = decisionNote?.trim() || null;
 
@@ -345,7 +345,7 @@ async function getPreview(
       expired: true,
       canRequestNew: true,
       jobTitle: "Data Analyst",
-      companyName: "Evalexa Labs",
+      companyName: "Hyrvanta Labs",
     });
   }
 
@@ -356,7 +356,7 @@ async function getPreview(
     interviewId,
     invitationId: `inv_${interviewId}`,
     jobTitle: "Frontend Engineer",
-    companyName: "Evalexa Labs",
+    companyName: "Hyrvanta Labs",
     language: "en",
     status: canResume ? "IN_PROGRESS" : "PENDING",
     expiresAt: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString(),
@@ -409,7 +409,7 @@ async function verifyOtp(
       startedAt: null,
       language: "en",
       jobTitle: "Frontend Engineer",
-      companyName: "Evalexa Labs",
+      companyName: "Hyrvanta Labs",
     },
   });
 }
@@ -424,7 +424,7 @@ async function startInterview(
       startedAt: new Date().toISOString(),
       language: "en",
       jobTitle: "Frontend Engineer",
-      companyName: "Evalexa Labs",
+      companyName: "Hyrvanta Labs",
     },
   });
 }

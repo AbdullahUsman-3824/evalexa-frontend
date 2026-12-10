@@ -38,7 +38,7 @@ export default function KeywordAnalysis({
         <button
           type="button"
           className="inline-flex items-center gap-1 rounded-full border border-cyan/40 px-3 py-1 text-xs font-semibold text-cyan"
-          title="Evalexa compares your resume to target job descriptions to surface missing keywords."
+          title="Hyrvanta compares your resume to target job descriptions to surface missing keywords."
         >
           <Info className="h-3.5 w-3.5" />
           How it works

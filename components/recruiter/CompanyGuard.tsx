@@ -47,8 +47,8 @@ const companyId = user?.companyId ? String(user.companyId) : null;
   }
 
   const bodyText = featureHint
-    ? `Set up your company profile to start using ${featureHint} on Evalexa.`
-    : "Set up your company profile to unlock the full Evalexa experience.";
+    ? `Set up your company profile to start using ${featureHint} on Hyrvanta.`
+    : "Set up your company profile to unlock the full Hyrvanta experience.";
 
   const titleText = featureHint
     ? `${featureHint

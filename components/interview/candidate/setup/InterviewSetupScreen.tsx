@@ -378,8 +378,8 @@ export function InterviewSetupScreen({
     return (
       <div className="min-h-screen bg-[#0F172A] flex flex-col items-center py-12 px-4 font-sans">
         <div>
-          <span className="text-white font-display font-bold text-xl">Eval</span>
-          <span className="text-cyan font-display font-bold text-xl">exa</span>
+          <span className="text-white font-display font-bold text-xl">Hyr</span>
+          <span className="text-cyan font-display font-bold text-xl">vanta</span>
         </div>
 
         <div className="mt-8 w-full max-w-lg bg-[#111827] rounded-2xl border border-white/10 p-8 shadow-2xl">
@@ -430,8 +430,8 @@ export function InterviewSetupScreen({
   return (
     <div className="min-h-screen bg-[#0F172A] flex flex-col items-center py-12 px-4 font-sans">
       <div>
-        <span className="text-white font-display font-bold text-xl">Eval</span>
-        <span className="text-cyan font-display font-bold text-xl">exa</span>
+        <span className="text-white font-display font-bold text-xl">Hyr</span>
+        <span className="text-cyan font-display font-bold text-xl">vanta</span>
       </div>
 
       <div className="flex items-center mt-5" aria-label="Progress">

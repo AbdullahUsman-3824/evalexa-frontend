@@ -23,7 +23,7 @@ export default function LivePreviewCard({ data }: LivePreviewCardProps) {
         <h3 className="font-syne text-lg font-semibold text-midnight">
           {title}
         </h3>
-        <p className="mt-1 text-sm text-slate">Evalexa • Recruitment Team</p>
+        <p className="mt-1 text-sm text-slate">Hyrvanta • Recruitment Team</p>
 
         <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
           <span className="rounded-full bg-primary/10 px-3 py-1 font-semibold text-primary">

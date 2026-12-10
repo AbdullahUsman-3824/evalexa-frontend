@@ -20,7 +20,7 @@ interface UseInterviewSecurityOptions {
 const MAX_VIOLATIONS = 2;
 
 const countKey = (interviewId: string) =>
-  `evalexa:interview-violations:${interviewId}`;
+  `hyrvanta:interview-violations:${interviewId}`;
 
 function readCount(interviewId: string): number {
   try {

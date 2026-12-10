@@ -201,7 +201,7 @@ function VerifyEmailContent() {
     <div className="flex min-h-screen">
       <LeftPanel
         headline="One quick step left. Verify your email to continue."
-        subtext="Enter the 6-digit code we sent to your inbox to activate your Evalexa account."
+        subtext="Enter the 6-digit code we sent to your inbox to activate your Hyrvanta account."
       />
 
       <div className="flex-1 bg-surface flex items-center justify-center p-6 sm:p-12">
@@ -211,8 +211,8 @@ function VerifyEmailContent() {
               href="/"
               className="lg:hidden inline-flex items-center space-x-1 font-display text-3xl font-bold mb-6"
             >
-              <span className="text-midnight">Eval</span>
-              <span className="text-primary">exa</span>
+              <span className="text-midnight">Hyr</span>
+              <span className="text-primary">vanta</span>
             </Link>
 
             <h1 className="text-3xl font-display font-bold text-midnight mb-3">

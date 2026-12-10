@@ -72,7 +72,7 @@ export type UploadQueueConfig = {
   }>;
 };
 
-const DATABASE_NAME = "evalexa-interview-upload-queue";
+const DATABASE_NAME = "hyrvanta-interview-upload-queue";
 const DATABASE_VERSION = 1;
 const STORE_NAME = "pending-uploads";
 

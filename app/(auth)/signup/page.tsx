@@ -8,7 +8,7 @@ export default function SignupPage() {
       {/* Left Panel - Dark Branding */}
       <LeftPanel
         headline="Start hiring smarter. It only takes a minute."
-        subtext="Join 500+ companies using Evalexa to find the best talent faster."
+        subtext="Join 500+ companies using Hyrvanta to find the best talent faster."
       />
 
       {/* Right Panel - Form */}
@@ -21,8 +21,8 @@ export default function SignupPage() {
               href="/"
               className="lg:hidden inline-flex items-center space-x-1 font-display text-3xl font-bold mb-6"
             >
-              <span className="text-midnight">Eval</span>
-              <span className="text-primary">exa</span>
+              <span className="text-midnight">Hyr</span>
+              <span className="text-primary">vanta</span>
             </Link>
 
             {/* Top Right Link */}
@@ -41,7 +41,7 @@ export default function SignupPage() {
               Create your account
             </h1>
             <p className="text-slate">
-              Set up Evalexa in minutes and start hiring smarter.
+              Set up Hyrvanta in minutes and start hiring smarter.
             </p>
           </div>
 

@@ -30,7 +30,7 @@ export default function RoleSelector({
   return (
     <div className="w-full">
       <label className="block text-sm font-medium text-midnight mb-3">
-        I want to use Evalexa as a:
+        I want to use Hyrvanta as a:
       </label>
       <div className="grid grid-cols-2 gap-4">
         {roles.map((role) => (

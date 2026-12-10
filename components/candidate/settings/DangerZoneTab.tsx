@@ -82,7 +82,7 @@ export default function DangerZoneTab() {
                 Confirm Deactivation
               </h3>
               <p className="mt-2 text-sm text-slate">
-                Enter your password to temporarily deactivate your Evalexa
+                Enter your password to temporarily deactivate your Hyrvanta
                 account.
               </p>
               <input

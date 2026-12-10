@@ -311,7 +311,7 @@ export default function SocialLinksTab() {
             <p className="text-sm text-slate">
               Verified social links help candidates learn more about your
               company culture and build trust. They also improve your company
-              profile visibility on Evalexa.
+              profile visibility on Hyrvanta.
             </p>
           </div>
         </div>

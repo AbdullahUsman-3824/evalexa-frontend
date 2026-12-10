@@ -53,8 +53,8 @@ export default function Navbar() {
             href="#"
             className="flex items-center space-x-1 font-display text-2xl font-bold"
           >
-            <span className="text-white">Eval</span>
-            <span className="text-cyan">exa</span>
+            <span className="text-white">Hyr</span>
+            <span className="text-cyan">vanta</span>
           </a>
 
           {/* Desktop nav */}

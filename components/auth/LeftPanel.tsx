@@ -25,8 +25,8 @@ export default function LeftPanel({ headline, subtext }: LeftPanelProps) {
             href="/"
             className="flex items-center space-x-1 font-display text-3xl font-bold"
           >
-            <span className="text-white">Eval</span>
-            <span className="text-primary">exa</span>
+            <span className="text-white">Hyr</span>
+            <span className="text-primary">vanta</span>
           </Link>
         </div>
 

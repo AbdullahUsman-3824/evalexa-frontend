@@ -29,7 +29,7 @@ export default function CandidateLayout({
 }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const pathname = usePathname();
-  const pageTitle = pageTitles[pathname] || "Evalexa";
+  const pageTitle = pageTitles[pathname] || "Hyrvanta";
 
   return (
     <ProtectedRoute>

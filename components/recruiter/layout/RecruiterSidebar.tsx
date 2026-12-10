@@ -135,8 +135,8 @@ export default function RecruiterSidebar({
         <div className="shrink-0 px-6 py-6 border-b border-white/10">
           <Link href="/recruiter/dashboard" className="block">
             <h1 className="font-syne font-bold text-xl mb-2">
-              <span className="text-white">Eval</span>
-              <span className="text-[#1E6FFF]">exa</span>
+              <span className="text-white">Hyr</span>
+              <span className="text-[#1E6FFF]">vanta</span>
             </h1>
             <div className="inline-flex items-center px-2 py-1 rounded-full border border-[#00C2D1] bg-[#00C2D1]/10">
               <span className="text-[#00C2D1] text-[10px] font-medium tracking-wide">

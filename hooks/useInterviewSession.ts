@@ -12,7 +12,7 @@
 //   uploadStatus: "pending" | "uploading" | "success" | "failed";
 // }
 
-// const STORAGE_PREFIX = "evalexa:interview-session";
+// const STORAGE_PREFIX = "hyrvanta:interview-session";
 // const INTERVIEW_ID_STORAGE_KEY = `${STORAGE_PREFIX}:interviewId`;
 // const INTERVIEW_SESSION_STORAGE_KEY = `${STORAGE_PREFIX}:sessionId`;
 

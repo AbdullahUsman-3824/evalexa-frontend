@@ -98,7 +98,7 @@ export default function ParsedData({
             </span>
           </div>
           <p className="text-sm text-slate">
-            Review what Evalexa detected. Keep your profile and resume in sync.
+            Review what Hyrvanta detected. Keep your profile and resume in sync.
           </p>
         </div>
       </div>

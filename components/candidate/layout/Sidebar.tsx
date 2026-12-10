@@ -143,10 +143,10 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
       <div className="flex-shrink-0 px-4 pt-6 pb-5 flex items-center justify-between">
         <Link href="/candidate/dashboard" className="flex items-center">
           <span className="text-[20px] font-bold font-display text-white">
-            Eval
+            Hyr
           </span>
           <span className="text-[20px] font-bold font-display text-[#1E6FFF]">
-            exa
+            vanta
           </span>
         </Link>
 

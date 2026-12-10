@@ -117,8 +117,8 @@
 //             have been saved. Please contact the recruiter for further assistance.
 //           </p>
 //           <div className="mt-4 text-white/20 text-xs">
-//             <span className="font-display font-bold text-white/30">Eval</span>
-//             <span className="font-display font-bold text-cyan/40">exa</span>
+//             <span className="font-display font-bold text-white/30">Hyr</span>
+//             <span className="font-display font-bold text-cyan/40">vanta</span>
 //           </div>
 //         </div>
 //       </div>

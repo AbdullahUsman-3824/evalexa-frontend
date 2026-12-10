@@ -35,7 +35,7 @@ export default function AccountTab() {
               <p className="text-lg font-semibold text-midnight">Aria Chen</p>
               <div className="flex items-center gap-2 text-sm text-slate">
                 <Mail className="h-4 w-4" />
-                <span>aria.chen@evalexa.com</span>
+                <span>aria.chen@hyrvanta.com</span>
                 <button className="font-semibold text-primary hover:text-primary/80 transition">
                   Change email
                 </button>

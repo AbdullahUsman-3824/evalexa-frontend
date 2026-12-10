@@ -3,7 +3,7 @@ import axios, { AxiosError, AxiosRequestConfig } from "axios";
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL ||
   process.env.NEXT_PUBLIC_API_URL ||
-  "https://evalexa-backend.vercel.app";
+  "https://hyrvanta-backend.vercel.app";
 
 type ApiErrorShape = {
   message?: string | string[];

@@ -37,8 +37,8 @@ export default function ResumeAnalysisPage() {
     }
 
     const sharePayload = {
-      title: "Evalexa AI Resume Analysis",
-      text: "Check out my AI-powered resume insights from Evalexa.",
+      title: "Hyrvanta AI Resume Analysis",
+      text: "Check out my AI-powered resume insights from Hyrvanta.",
       url: window.location.href,
     };
 
@@ -242,7 +242,7 @@ export default function ResumeAnalysisPage() {
             <div>
               <p className="font-display text-3xl">AI Resume Analysis</p>
               <p className="text-slate">
-                Powered by Evalexa AI — Last analyzed 2 days ago
+                Powered by Hyrvanta AI — Last analyzed 2 days ago
               </p>
             </div>
           </div>
